@@ -3,8 +3,11 @@ package sqlite
 import "time"
 
 const (
-	defaultMaxOpenConns    = 4
-	defaultMaxIdleConns    = 2
+	// SQLite permits only one writer. Keeping a single shared connection makes
+	// database/sql queue background rollups and collector writes in-process
+	// instead of letting them race until busy_timeout returns SQLITE_BUSY.
+	defaultMaxOpenConns    = 1
+	defaultMaxIdleConns    = 1
 	defaultConnMaxIdleTime = 5 * time.Minute
 )
 
