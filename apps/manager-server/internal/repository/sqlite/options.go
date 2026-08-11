@@ -6,6 +6,7 @@ const (
 	defaultMaxOpenConns    = 4
 	defaultMaxIdleConns    = 2
 	defaultConnMaxIdleTime = 5 * time.Minute
+	defaultBusyTimeoutMS   = 60_000
 )
 
 type Options struct {

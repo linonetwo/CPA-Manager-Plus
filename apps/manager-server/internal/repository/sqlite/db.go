@@ -2,6 +2,7 @@ package sqlite
 
 import (
 	"database/sql"
+	"fmt"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -50,7 +51,7 @@ func dataSourceName(path string) string {
 	// Background collectors and derived-data rollups share the SQLite writer.
 	// A large backfill batch can legitimately hold it for longer than five
 	// seconds, so wait for that writer instead of surfacing transient 500s.
-	query.Add("_pragma", "busy_timeout(60000)")
+	query.Add("_pragma", fmt.Sprintf("busy_timeout(%d)", defaultBusyTimeoutMS))
 	query.Add("_pragma", "foreign_keys(1)")
 	query.Add("_pragma", "synchronous(FULL)")
 	dsn.RawQuery = query.Encode()

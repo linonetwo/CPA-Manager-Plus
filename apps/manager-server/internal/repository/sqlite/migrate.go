@@ -37,7 +37,7 @@ func Migrate(db *sql.DB) error {
 	statements := []string{
 		`pragma journal_mode = WAL`,
 		`pragma synchronous = FULL`,
-		`pragma busy_timeout = 5000`,
+		fmt.Sprintf(`pragma busy_timeout = %d`, defaultBusyTimeoutMS),
 		`pragma foreign_keys = ON`,
 		`create table if not exists usage_events (
 			id integer primary key autoincrement,
